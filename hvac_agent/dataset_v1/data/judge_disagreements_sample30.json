@@ -1,0 +1,309 @@
+[
+ {
+  "task_id": "HVAC-T00923",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   12
+  ],
+  "reason": "The record contradicts itself on delivery: the supplier order in step 11 promised delivery early Day 3, but step 12 says the fittings were delivered after hours on Day 2 at 16:30, a day earlier than the order allowed, so the delivery events and timing do not add up."
+ },
+ {
+  "task_id": "HVAC-T00452",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   5
+  ],
+  "reason": "Step 5 says baseline readings were taken 'over the first two hours' of Day 2, but the observation is timed 9:00am, only one hour after the 8:00am start, so the record contradicts its own timing."
+ },
+ {
+  "task_id": "HVAC-T01603",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   7
+  ],
+  "reason": "Step 7 is stamped with an event time of Day 2 15:20, which is earlier than the 16:30 storm on Day 2 that the programme update responds to, so the record contradicts itself on timing."
+ },
+ {
+  "task_id": "HVAC-T00799",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   10
+  ],
+  "reason": "Step 10 records the final noisy fixings finished by 10:00am on Day 3, which contradicts the builder's confirmation at step 8 that noisy work in the occupied shop is restricted to after hours, and no approval for work outside the calendar is recorded."
+ },
+ {
+  "task_id": "HVAC-T05275",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   3,
+   5
+  ],
+  "reason": "The record shows work outside the Mon\u2013Fri 08:00\u201317:00 calendar by more than 30 minutes with no builder approval: the controls electrician's sensor check at 07:20 (step 3) and the test equipment delivery at 17:40 (step 5), while the builder's approval covered only a Day 2 overtime finish."
+ },
+ {
+  "task_id": "HVAC-T05125",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   5
+  ],
+  "reason": "The step 5 observation says the supplier's delivery arrived 'after the supplier's normal hours' at 16:30 on Day 2, but the supplier calendar runs 08:00 to 17:00, so the record contradicts itself."
+ },
+ {
+  "task_id": "HVAC-T05189",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   9
+  ],
+  "reason": "Step 9 is timed at Day 3 8:00am, which is at most about an hour after the 7:00 start, yet it records the whole return connection, supports, sealing and AS 1345 labelling as complete, when the supply connection alone took two hours on Day 2, so the record's times do not add up."
+ },
+ {
+  "task_id": "HVAC-T02301",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   8
+  ],
+  "reason": "In step 8 two sleeve positions were moved on the formwork supervisor's agreement, but a change to the approved shop drawing layout needs the mechanical contractor's project engineer (or the design engineer if near fire-rated elements), not the formwork supervisor."
+ },
+ {
+  "task_id": "HVAC-T01346",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   3,
+   5
+  ],
+  "reason": "Step 3 records anchors installed after hours at 16:30 on Day 1, which is more than 30 minutes past the 15:30 site finish, with no builder approval, and step 5 records a transition piece delivered at 15:50 on Day 3, well after the workshop's 14:30 finish, also with no approval."
+ },
+ {
+  "task_id": "HVAC-T00685",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   5
+  ],
+  "reason": "Step 5 has the crew coring at 8:00pm on a Monday in an occupied building, but noisy coring is limited to the planning permit and EPA Victoria hours in the site management plan, and the builder's overtime approval does not override those noise limits."
+ },
+ {
+  "task_id": "HVAC-T05255",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   5
+  ],
+  "reason": "Step 5 contradicts the record: the request went out at 11:00am, yet the design engineer's written acceptance is said to have been issued 'earlier' and received 'after office hours' by 12:00pm, which is inside office hours, so the approval timeline does not add up."
+ },
+ {
+  "task_id": "HVAC-T00166",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   3,
+   5,
+   13
+  ],
+  "reason": "The spigot mismatch forced a revised transition, which changes the duct connection detail and needs the mechanical design engineer's written approval, but direction was sought from and issued by the contractor's project engineer (steps 3 and 5) and the duct was installed to that unapproved marked-up detail (step 13)."
+ },
+ {
+  "task_id": "HVAC-T02374",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   2
+  ],
+  "reason": "The step 2 observation is timestamped Day 1 7:40am yet reports a supplier proposal made at 15:40 the same day, which had not yet happened, so the record contradicts itself on timing."
+ },
+ {
+  "task_id": "HVAC-T05074",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   5
+  ],
+  "reason": "The step 5 record carries an event at Day 2 16:30, which is 60 minutes after the 15:30 site finish, so it is beyond the 30-minute pack-up allowance, and no builder's approval for after-hours work is recorded."
+ },
+ {
+  "task_id": "HVAC-T00005",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   6
+  ],
+  "reason": "The RFI event in step 6 is logged at Day 1 16:30, which is an hour after the 15:30 site finish (beyond the 30-minute pack-up allowance), and no builder approval is recorded for work outside the calendar."
+ },
+ {
+  "task_id": "HVAC-T05102",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   7
+  ],
+  "reason": "Step 7 had the crew hang about 12 m of duct in the west zone at midday on Day 2, but the GPR scan and marking of the post-tensioned slab fixing points was only requested and completed at 2:30pm that day, so the supports were fixed before the slab was cleared, against the project requirement."
+ },
+ {
+  "task_id": "HVAC-T01642",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   4
+  ],
+  "reason": "The third core was moved 120 mm to clear a post-tension tendon with no recorded approval from the mechanical contractor's project engineer (or the design engineer if it affected the route), which breaks the approval rule for site adjustments."
+ },
+ {
+  "task_id": "HVAC-T01445",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   7
+  ],
+  "reason": "The Day 1 2:10pm observation cites an electricians' conduit installation 'on Day 2, 16:30', an event that had not yet happened and falls after the Day 2 finish, so the record contradicts itself."
+ },
+ {
+  "task_id": "HVAC-T00723",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   5
+  ],
+  "reason": "The step 5 record is inconsistent and incomplete: the joining pieces are logged as delivered on Day 2 at 16:30, which is more than 30 minutes after the 14:30 workshop finish with no recorded approval, yet a delivery note for them was already received on Day 1; and AS 1345 labelling was done only in the visible accessible locations, not the whole duct run before ceilings close."
+ },
+ {
+  "task_id": "HVAC-T01989",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   4,
+   5
+  ],
+  "reason": "The fire engineer inspected only the accessible fire dampers and penetrations, yet the record treated the inspection as cleared and had the remaining upper sections installed without penetration labelling and photos or a further fire engineer inspection before close-up, which breaks the fire damper and penetration requirements."
+ },
+ {
+  "task_id": "HVAC-T00181",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   6
+  ],
+  "reason": "The record contradicts itself on Day 1 evening: the builder approved two hours of overtime at 5:10pm (running to about 7:00pm) and the crew used it to finish 5 sleeves, yet reinforcement says it began placing bars at 17:35 'after the crew finished', which is not credible given the 5 remaining sleeves and housekeeping."
+ },
+ {
+  "task_id": "HVAC-T00132",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   7,
+   8
+  ],
+  "reason": "Step 7 has the fire engineer accept only the 'accessible' penetrations on condition that fire stopping is completed and photographed, yet that work is never recorded and the surrounding trades are released to close up, which breaks the penetration-record-before-close-up requirement; step 8 then claims one day of float was used and releases Levels 2 to 6 for close-up, but the task finished on Day 4 against a planned Day 7, so no float was used, and the fire stopping was still not recorded as done."
+ },
+ {
+  "task_id": "HVAC-T00149",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   2
+  ],
+  "reason": "Step 2 says the review found six close-out items but lists seven (2 labels, 1 flexible connection, 1 access panel tag, 1 damper record, 2 penetration photo records), so the record contradicts itself."
+ },
+ {
+  "task_id": "HVAC-T00037",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   6
+  ],
+  "reason": "The record has the workshop loading the balance materials at 16:30 on Day 1, which is two hours after the workshop calendar finishes at 14:30, with no approval recorded for work outside that calendar."
+ },
+ {
+  "task_id": "HVAC-T02315",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   7
+  ],
+  "reason": "Step 7 had the crew install an offset in the main duct around the drainage line, which changes the approved route, and no written approval from the mechanical design engineer is recorded."
+ },
+ {
+  "task_id": "HVAC-T01387",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   8
+  ],
+  "reason": "The revised route, which changes the duct route and possibly its size, was accepted for construction on a markup from a supplier-side drafting contact and forwarded by the project engineer, but the site rules require written approval from the mechanical design engineer."
+ },
+ {
+  "task_id": "HVAC-T05044",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   4
+  ],
+  "reason": "The relocation of a core through a fire-rated slab, made to clear a post-tensioned cable, is work near a fire-rated element, so the mechanical design engineer's written approval was required rather than the contractor's project engineer's acceptance."
+ },
+ {
+  "task_id": "HVAC-T05377",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   12
+  ],
+  "reason": "The step 12 observation contradicts the record: it says the replacement angle was delivered after hours yesterday and held at the supplier, but step 10 shows the supplier only booked the correct angle on a run that morning, so it could not have been delivered the day before."
+ },
+ {
+  "task_id": "HVAC-T01408",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   6
+  ],
+  "reason": "At 8:30am the supplier had only 'organised' replacement pieces and rectification, with no record that they were delivered, fitted, resealed or re-checked, yet step 6 insulates the previously damaged 12 m by 10:30am, which is out of sequence."
+ },
+ {
+  "task_id": "HVAC-T05089",
+  "label": 1.0,
+  "reward_type": "positive",
+  "reward": 0.0,
+  "incorrect_steps": [
+   3,
+   5
+  ],
+  "reason": "Re-routing the return air duct is a route change, which needs the mechanical design engineer's written approval, but the mechanical contractor's project engineer approved it by phone, and the crew then installed the reroute on that basis."
+ }
+]

@@ -1,0 +1,113 @@
+{
+ "_note": "Victorian commercial project. Only items listed here can be named in trajectories. Requirements and site rules are written as statements the model can apply; check each one against your project documents.",
+ "verified": true,
+ "state": "VIC",
+ "ncc_edition": "NCC 2025 Volume One (in force in Victoria from 1 May 2026; the building surveyor confirms it applies to this permit)",
+ "specifications": [
+  "Mechanical services specification",
+  "Approved mechanical drawings and shop drawings",
+  "Fire engineering report",
+  "Building Regulations 2018 (Victoria)",
+  "Australian Fire Engineering Guidelines (used by the fire engineer)"
+ ],
+ "standards": [
+  "AS 1668.1 - fire and smoke control in buildings",
+  "AS 1668.2 - mechanical ventilation in buildings",
+  "AS 4254 - ductwork for air-handling systems in buildings",
+  "AS/NZS 1682 - fire, smoke and air dampers (1682.2 covers installation)",
+  "AS 1670 - fire detection, warning, control and intercom systems",
+  "AS 1851 - routine service of fire protection systems and equipment",
+  "AS 1324.1 - air filters for general ventilation",
+  "AS 1345 - identification of piping, conduits and ducts",
+  "AS/NZS 3000 - electrical installations (wiring rules)",
+  "AS 1674.1 - safety in welding and allied processes, fire precautions",
+  "AS 2550.1 - cranes, hoists and winches, safe use"
+ ],
+ "project_requirements": [
+  {
+   "text": "Fire dampers are installed to AS/NZS 1682.2 and the manufacturer's tested details, inspected by the fire engineer before the wall or ceiling is closed, and recorded as essential safety measures for routine service under AS 1851.",
+   "tags": [
+    "damper"
+   ]
+  },
+  {
+   "text": "Service penetrations through fire-rated walls and slabs use the approved fire-rated system, and each one is labelled and photographed before close-up as an essential safety measure.",
+   "tags": [
+    "fire",
+    "penetration"
+   ]
+  },
+  {
+   "text": "Post-tensioned slabs are scanned with ground penetrating radar (GPR) and the cables marked before any drilling or coring.",
+   "tags": [
+    "slab_fixing",
+    "coring"
+   ]
+  },
+  {
+   "text": "Ductwork is built, sealed and supported to AS 4254 and the approved shop drawings.",
+   "tags": [
+    "height",
+    "slab_fixing",
+    "ceiling",
+    "fabrication"
+   ]
+  },
+  {
+   "text": "Ducts are labelled to AS 1345 before ceilings are closed.",
+   "tags": [
+    "ceiling",
+    "inspection"
+   ]
+  },
+  {
+   "text": "Before duct or electrical connections are made to an air handling unit, its power is isolated and locked out by a licensed electrician to AS/NZS 3000.",
+   "tags": [
+    "unit_connection"
+   ]
+  }
+ ],
+ "site_rules": [
+  "Working days and hours follow the calendar assigned to each activity in the programme.",
+  "Site crews do not work on the industry RDO in the Incolink and MBAV RDO calendars. Work on an RDO or outside an activity's calendar needs the builder's written approval. A verbal OK is not enough.",
+  "Noisy work such as coring, cutting and grinding is limited to the hours allowed by the planning permit and the EPA Victoria construction noise guidelines, as set out in the site management plan.",
+  "Work in hot conditions follows the site EBA heat policy and WorkSafe Victoria guidance: water, shade and rest breaks, and outdoor work stops at the EBA trigger temperature.",
+  "High risk construction work, including work with a risk of falling more than 2 metres, needs a SWMS before it starts.",
+  "Boom-type elevating work platforms with a boom of 11 metres or more need an operator with a high risk work licence.",
+  "Heavy or awkward duct sections are moved with mechanical aids or team lifts, following the WorkSafe Victoria hazardous manual tasks compliance code.",
+  "Cutting or welding support steel needs a hot works permit and fire precautions to AS 1674.1.",
+  "The mechanical design engineer's written approval is needed for any change to a duct size or route, and for anything that alters a fire-rated element or a fire or smoke control system. Minor site adjustments within the intent of the approved shop drawings (same duct size, same route, fire-rated elements untouched) can be approved by the mechanical contractor's project engineer.",
+  "Crane and hoist lifts follow AS 2550.1 and an approved lift plan."
+ ],
+ "_version": "v3: v2 approval rules kept; asbestos and services-inspection rules replaced by the generator's known_mistakes list",
+ "known_mistakes": [
+  "allowing the ceiling to be closed before the services inspection",
+  "booking a delivery for the industry RDO when the site is closed",
+  "carrying out air balancing with instruments that are out of calibration",
+  "connecting flexible duct with tape only instead of the specified clamps",
+  "connecting to an existing unit without isolating its power",
+  "coring through the slab without scanning for services",
+  "covering fire dampers before the fire engineer inspects them",
+  "cutting support steel without a hot works permit",
+  "disturbing an existing ceiling before checking the asbestos register",
+  "drilling hanger anchors into a post-tensioned slab without a scan",
+  "fixing duct hangers to the ceiling grid instead of the structure",
+  "installing a fire damper with the blades in the wrong orientation",
+  "installing flexible duct runs longer than the specification allows",
+  "installing from a superseded shop drawing revision",
+  "insulating a duct section before its leakage test is passed",
+  "leaving out the access door at a fire damper",
+  "letting a worker without a high risk work licence operate a boom lift of 11 m or more",
+  "lifting ductwork without an updated lift plan",
+  "loading a scissor lift above its safe working load with duct sections",
+  "not recording air balancing readings at each outlet",
+  "pouring concrete before the sleeve positions are checked",
+  "removing a guardrail to land duct sections without a permit",
+  "sealing joints with a sealant not approved in the specification",
+  "starting work at height before the crew has reviewed the SWMS for the task",
+  "storing duct sections across the fire exit path",
+  "testing duct sections before all joints are sealed",
+  "working below an overhead lift without an exclusion zone",
+  "working inside the air handling unit without tagging it out"
+ ]
+}

@@ -1,0 +1,86 @@
+{
+  "raw": 2920,
+  "passed_rules": 2702,
+  "near_duplicates_removed": 0,
+  "final": 2000,
+  "shortfall_by_class": {},
+  "rejection_reasons": {
+    "judge disagrees with reward label": 550,
+    "gaps not even": 54,
+    "failure declared before the planned finish day": 44,
+    "failure label but task finished on time": 31,
+    "two actions joined with 'then' in one step": 19,
+    "gaps too even": 15,
+    "banned phrase": 15,
+    "observation times do not move forward": 14,
+    "prompt wording leaked into the text": 6,
+    "Saturday after Day 5 is not between Day 5 and Day 6 on the calendar": 5,
+    "Saturday after Day 3 is not between Day 3 and Day 4 on the calendar": 5,
+    "Saturday after Day 2 is not between Day 2 and Day 3 on the calendar": 4,
+    "step count 10 outside 12-18": 4,
+    "standard not in verified inputs": 4,
+    "Saturday after Day 1 is not between Day 1 and Day 2 on the calendar": 3,
+    "clause or section number mentioned": 2,
+    "step count 8 outside 12-18": 2,
+    "no interaction with the listed trades": 2,
+    "Sunday marked as non-working but it is a working day on the task calendar": 2,
+    "Wednesday marked as non-working but it is a working day on the task calendar": 1,
+    "Monday marked as non-working but it is a working day on the task calendar": 1,
+    "Saturday after Day 4 is not between Day 4 and Day 5 on the calendar": 1,
+    "Saturday marked as non-working but it is a working day on the task calendar": 1
+  },
+  "final_balance": {
+    "reward_type": {
+      "neg_outcome": 500,
+      "neg_step": 500,
+      "positive": 1000
+    },
+    "complexity": {
+      "advanced": 640,
+      "simple": 688,
+      "moderate": 672
+    },
+    "time_mode": {
+      "non-sequential/non-symmetric": 547,
+      "sequential/symmetric": 541,
+      "sequential/non-symmetric": 500,
+      "non-sequential/symmetric": 412
+    },
+    "factor": {
+      "Environmental": 426,
+      "Project Management": 437,
+      "Human": 453,
+      "External": 443,
+      "Procurement": 419,
+      "Legal": 425,
+      "Technical": 447
+    },
+    "activity": {
+      "HVAC-06": 100,
+      "HVAC-11": 199,
+      "HVAC-03": 92,
+      "HVAC-10": 303,
+      "HVAC-08": 181,
+      "HVAC-20": 104,
+      "HVAC-16": 109,
+      "HVAC-12": 98,
+      "HVAC-19": 201,
+      "HVAC-13": 184,
+      "HVAC-21": 98,
+      "HVAC-09": 106,
+      "HVAC-18": 117,
+      "HVAC-17": 108
+    },
+    "with_rdo": 443,
+    "calendar": {
+      "workshop_5d": 86,
+      "site_5d": 1182,
+      "weekend_only": 105,
+      "seven_day": 202,
+      "site_6d": 311,
+      "office_5d": 114
+    },
+    "with_new_disruption": 365,
+    "with_compliance_point": 1078
+  }
+}
