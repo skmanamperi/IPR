@@ -44,12 +44,12 @@ def main() -> None:
         finally:
             backend.close()
 
-    results.sort(key=lambda x: x["avg_outcome_reward"], reverse=True)
-    print("\n=== ICL Ranking (by Avg Outcome Reward) ===")
+    results.sort(key=lambda x: x["avg_step_reward"], reverse=True)
+    print("\n=== ICL Ranking (Primary: Dense Step Reward | Secondary: Binary Outcome) ===")
     for r in results:
         print(
-            f"  {r['model_name']:24s} | Outcome: {r['avg_outcome_reward']:5.2f}% | "
-            f"Step: {r['avg_step_reward']:5.2f}% | ActAcc: {r['action_type_accuracy']:5.2f}% | "
+            f"  {r['model_name']:24s} | DenseStep: {r['avg_step_reward']:5.2f}% | "
+            f"BinaryOutcome: {r['avg_outcome_reward']:5.2f}% | ActAcc: {r['action_type_accuracy']:5.2f}% | "
             f"Cost: ${r['total_cost_usd']:.4f}"
         )
 

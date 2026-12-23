@@ -59,13 +59,28 @@ def evaluate_model(
     out_dir = Path(cfg["project"]["output_dir"]) / "eval"
     out_dir.mkdir(parents=True, exist_ok=True)
     run_name = f"{stage}_{model_name.replace('/', '_')}_k{k}_{use_split}"
+    preds_path = out_dir / f"{run_name}_preds.jsonl"
 
+    # Resume from existing predictions if a previous run was interrupted
+    completed_ids = set()
     outcome_rewards: List[float] = []
     step_rewards: List[float] = []
     action_type_accs: List[float] = []
     arg_sims: List[float] = []
     format_rates: List[float] = []
     detailed_preds: List[Dict[str, Any]] = []
+    if preds_path.exists():
+        for prev in load_jsonl(str(preds_path)):
+            completed_ids.add(prev["task_id"])
+            detailed_preds.append(prev)
+            outcome_rewards.append(float(prev["outcome_reward"]))
+            for s in prev.get("steps", []):
+                step_rewards.append(float(s["step_reward"]))
+                action_type_accs.append(float(s["action_type_match"]))
+                arg_sims.append(float(s["arg_similarity"]))
+                format_rates.append(1.0 if float(s["step_reward"]) > 0 or s.get("format_valid", 1.0) else 0.0)
+        if completed_ids:
+            print(f"[Resume] Loaded {len(completed_ids)} completed tasks from {preds_path}")
 
     with ExperimentTracker(
         run_name=run_name,
@@ -75,55 +90,62 @@ def evaluate_model(
         gpu_hourly_rate_usd=cfg["cost"]["gpu_hourly_rate_usd"],
         api_pricing=cfg["cost"]["openai_pricing_per_1m_tokens"],
     ) as tracker:
-        for rec in tqdm(records, desc=f"Eval {run_name}"):
-            _, window = extract_prediction_windows(rec, k_actions=k)
-            if not window:
-                continue
+        with open(preds_path, "a", encoding="utf-8") as pred_f:
+            for rec in tqdm(records, desc=f"Eval {run_name}"):
+                if rec["task_id"] in completed_ids:
+                    continue
+                _, window = extract_prediction_windows(rec, k_actions=k)
+                if not window:
+                    continue
 
-            traj_steps = []
-            step_logs = []
-            for conv_idx, gold_turn in window:
-                messages = build_chat_messages(
-                    rec["conversations"],
-                    up_to_turn_idx=conv_idx,
-                    one_shot_example=one_shot_ex,
-                )
-                gen = backend.generate(
-                    messages,
-                    temperature=eval_cfg["temperature"],
-                    max_new_tokens=eval_cfg["max_new_tokens"],
-                )
-                tracker.add_tokens(gen.prompt_tokens, gen.completion_tokens)
+                traj_steps = []
+                step_logs = []
+                for conv_idx, gold_turn in window:
+                    messages = build_chat_messages(
+                        rec["conversations"],
+                        up_to_turn_idx=conv_idx,
+                        one_shot_example=one_shot_ex,
+                    )
+                    gen = backend.generate(
+                        messages,
+                        temperature=eval_cfg["temperature"],
+                        max_new_tokens=eval_cfg["max_new_tokens"],
+                    )
+                    tracker.add_tokens(gen.prompt_tokens, gen.completion_tokens)
 
-                res = compute_step_reward(
-                    pred_text=gen.text,
-                    gold_text=gold_turn["value"],
-                    scorer=scorer,
-                    weights=weights,
-                    gold_step_reward=float(gold_turn.get("step_reward", 1.0)),
-                )
-                traj_steps.append(res)
-                step_rewards.append(res.step_reward)
-                action_type_accs.append(res.action_type_match)
-                arg_sims.append(res.arg_similarity)
-                format_rates.append(res.format_valid)
-                step_logs.append({
-                    "conv_idx": conv_idx,
-                    "prediction": gen.text,
-                    "gold": gold_turn["value"],
-                    "step_reward": round(res.step_reward, 4),
-                    "action_type_match": res.action_type_match,
-                    "arg_similarity": round(res.arg_similarity, 4),
-                })
+                    res = compute_step_reward(
+                        pred_text=gen.text,
+                        gold_text=gold_turn["value"],
+                        scorer=scorer,
+                        weights=weights,
+                        gold_step_reward=float(gold_turn.get("step_reward", 1.0)),
+                    )
+                    traj_steps.append(res)
+                    step_rewards.append(res.step_reward)
+                    action_type_accs.append(res.action_type_match)
+                    arg_sims.append(res.arg_similarity)
+                    format_rates.append(res.format_valid)
+                    step_logs.append({
+                        "conv_idx": conv_idx,
+                        "prediction": gen.text,
+                        "gold": gold_turn["value"],
+                        "step_reward": round(res.step_reward, 4),
+                        "action_type_match": res.action_type_match,
+                        "arg_similarity": round(res.arg_similarity, 4),
+                        "format_valid": res.format_valid,
+                    })
 
-            out_r = compute_outcome_reward(traj_steps)
-            outcome_rewards.append(out_r)
-            detailed_preds.append({
-                "task_id": rec["task_id"],
-                "reward_type": rec.get("meta", {}).get("reward_type"),
-                "outcome_reward": round(out_r, 4),
-                "steps": step_logs,
-            })
+                out_r = compute_outcome_reward(traj_steps)
+                outcome_rewards.append(out_r)
+                row = {
+                    "task_id": rec["task_id"],
+                    "reward_type": rec.get("meta", {}).get("reward_type"),
+                    "outcome_reward": round(out_r, 4),
+                    "steps": step_logs,
+                }
+                detailed_preds.append(row)
+                pred_f.write(json.dumps(row) + "\n")
+                pred_f.flush()
 
     summary = {
         "run_name": run_name,
@@ -132,8 +154,8 @@ def evaluate_model(
         "split": use_split,
         "k_actions": k,
         "num_trajectories": len(outcome_rewards),
-        "avg_outcome_reward": round(float(np.mean(outcome_rewards)) * 100, 2) if outcome_rewards else 0.0,
         "avg_step_reward": round(float(np.mean(step_rewards)) * 100, 2) if step_rewards else 0.0,
+        "avg_outcome_reward": round(float(np.mean(outcome_rewards)) * 100, 2) if outcome_rewards else 0.0,
         "action_type_accuracy": round(float(np.mean(action_type_accs)) * 100, 2) if action_type_accs else 0.0,
         "arg_semantic_similarity": round(float(np.mean(arg_sims)) * 100, 2) if arg_sims else 0.0,
         "format_valid_rate": round(float(np.mean(format_rates)) * 100, 2) if format_rates else 0.0,
@@ -144,8 +166,5 @@ def evaluate_model(
 
     with open(out_dir / f"{run_name}_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    with open(out_dir / f"{run_name}_preds.jsonl", "w", encoding="utf-8") as f:
-        for row in detailed_preds:
-            f.write(json.dumps(row) + "\n")
 
     return summary
