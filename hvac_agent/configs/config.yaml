@@ -1,0 +1,130 @@
+# =============================================================================
+# HVAC Construction Scheduling Agent — IPR Configuration
+# Paper: "Watch Every Step! LLM Agent Learning via Iterative Step-Level
+#         Process Refinement" (Xiong et al., 2024)
+# =============================================================================
+
+project:
+  name: "hvac_ipr_scheduler"
+  seed: 42
+  output_dir: "outputs"
+  figures_dir: "figures"
+
+# -----------------------------------------------------------------------------
+# Dataset paths (synthetic HVAC construction scheduling trajectories)
+# -----------------------------------------------------------------------------
+data:
+  train_path: "dataset_v1/data/hvac_train.jsonl"
+  eval_path: "dataset_v1/data/hvac_eval.jsonl"
+  test_path: "dataset_v1/data/hvac_test.jsonl"
+  # 12 canonical HVAC construction scheduling action types
+  action_space:
+    - "instruct_crew"
+    - "check"
+    - "inspect"
+    - "call"
+    - "talk_to"
+    - "update_program"
+    - "request"
+    - "measure"
+    - "wait"
+    - "adjust"
+    - "test"
+    - "order"
+
+# -----------------------------------------------------------------------------
+# Candidate models for Stage 0 (ICL Base Model Selection)
+# Local models run via HuggingFace Transformers (bf16); OpenAI via API key.
+# Note: Only GPT-5.4 / GPT-5.5 are used for proprietary baselines (no GPT-4).
+# -----------------------------------------------------------------------------
+models:
+  local:
+    qwen2.5-3b-instruct: "/home/s4061684/models/qwen2.5-3b"
+    qwen2.5-7b-instruct: "/home/s4061684/models/qwen2.5-7b"
+    llama-3.2-3b-instruct: "/home/s4061684/models/llama-3.2-3b"
+    mistral-7b-instruct: "/home/s4061684/models/mistral-7b"
+  openai:
+    - "gpt-5.4"
+    - "gpt-5.5"
+  # Selected base model for SFT -> IPR (update after running Stage 0 ICL!)
+  selected_base_model: "qwen2.5-7b-instruct"
+
+# -----------------------------------------------------------------------------
+# Unified Evaluation Settings (MUST be identical across ICL, SFT, and IPR)
+# -----------------------------------------------------------------------------
+evaluation:
+  split: "test"                 # "eval" for dev tuning, "test" for final report
+  k_actions: 4                  # Predict next k actions under uncertainty (extendable)
+  one_shot: true                # Matches paper Section 4.1 (one-shot ReAct prompt)
+  temperature: 0.0              # Greedy decoding for deterministic evaluation
+  max_new_tokens: 256
+  max_samples: null             # Set an integer (e.g. 50) for quick smoke tests; null = full split
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  # Tier 1: Zero-weight multiplicative score (WebShop Eq. 11 analog):
+  #   r_s = 1[format_valid] * 1[action_type_match] * CosSim(args_pred, args_gold)
+  # Tier 2: Zero-cost local LLM rubric judge (use a different model from the agent!)
+  use_llm_judge: false
+  judge_model: "mistral-7b-instruct"
+
+# -----------------------------------------------------------------------------
+# Interactive Construction Scheduling Environment (HVACEnv — $0 Local Simulator)
+# Combines deterministic calendar/float/disruption state with a local LLM world model.
+# -----------------------------------------------------------------------------
+environment:
+  simulator_model: "mistral-7b-instruct"
+  max_steps: 18
+  simulator_temperature: 0.2
+  simulator_max_new_tokens: 180
+
+# -----------------------------------------------------------------------------
+# Stage 1: Supervised Fine-Tuning (SFT) — Paper Section 3.1
+# -----------------------------------------------------------------------------
+sft:
+  epochs: 3
+  learning_rate: 2.0e-5
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8   # Effective batch size = 16
+  max_seq_length: 2048
+  warmup_ratio: 0.05
+  lr_scheduler_type: "cosine"
+  bf16: true
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  logging_steps: 10
+  eval_steps: 50
+  save_steps: 100
+
+# -----------------------------------------------------------------------------
+# Stage 2 & 3: Iterative Step-Level Process Refinement (IPR) — Paper §3.2–3.3
+# Loss: L = L_o-DPO + L_s-DPO + alpha_sft * L_SFT
+# -----------------------------------------------------------------------------
+ipr:
+  num_iterations: 4             # Paper Section 4.1: iteration cap = 4
+  mc_num_samples: 5             # Paper Section 4.1: N = 5 Monte Carlo rollouts
+  mc_temperature: 1.0           # Paper Section 4.1: scorer temperature = 1.0
+  reward_threshold_tau: 0.10    # Paper Section 3.3: margin tau to flag step errors
+  beta: 0.1                     # DPO beta (paper searches 0.1 to 0.5)
+  sft_loss_weight: 1.0          # Weight on L_SFT in Eq. (10)
+  epochs_per_iter: 2
+  learning_rate: 1.0e-5
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  max_length: 2048
+  max_prompt_length: 1536
+  logging_steps: 5
+
+# -----------------------------------------------------------------------------
+# Compute & Cost Tracking (GPU hours + OpenAI API pricing in USD)
+# -----------------------------------------------------------------------------
+cost:
+  gpu_hourly_rate_usd: 1.50     # Adjust to your cluster/cloud GPU rate
+  openai_pricing_per_1m_tokens:
+    gpt-5.4:
+      input: 2.50
+      output: 10.00
+    gpt-5.5:
+      input: 5.00
+      output: 15.00
