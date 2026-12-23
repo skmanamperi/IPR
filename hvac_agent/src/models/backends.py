@@ -145,9 +145,13 @@ class OpenAIBackend(BaseBackend):
                     completion_tokens=int(usage.completion_tokens) if usage else 0,
                 )
             except BadRequestError as e:
-                if "max_tokens" in str(e) and attempt == 0:
+                err_str = str(e)
+                if "max_tokens" in err_str and attempt == 0:
                     token_budget = max(token_budget * 2, 2048)
                     continue
+                if "invalid_prompt" in err_str or "usage policy" in err_str:
+                    print(f"[Warn] OpenAI safety filter flagged prompt on {self.model_name}; skipping step.")
+                    return GenerationResult(text="", prompt_tokens=0, completion_tokens=0)
                 raise
 
 
