@@ -123,22 +123,32 @@ class OpenAIBackend(BaseBackend):
         temperature: float = 0.0,
         max_new_tokens: int = 256,
     ) -> GenerationResult:
-        kwargs = {
-            "model": self.model_name,
-            "messages": messages,
-            "max_completion_tokens": max_new_tokens,
-        }
-        if temperature > 0.0:
-            kwargs["temperature"] = temperature
+        from openai import BadRequestError
 
-        resp = self.client.chat.completions.create(**kwargs)
-        text = (resp.choices[0].message.content or "").strip()
-        usage = resp.usage
-        return GenerationResult(
-            text=text,
-            prompt_tokens=int(usage.prompt_tokens) if usage else 0,
-            completion_tokens=int(usage.completion_tokens) if usage else 0,
-        )
+        # GPT-5.x reasoning tokens count toward max_completion_tokens; give headroom
+        token_budget = max(max_new_tokens, 1024)
+        for attempt in range(2):
+            kwargs = {
+                "model": self.model_name,
+                "messages": messages,
+                "max_completion_tokens": token_budget,
+            }
+            if temperature > 0.0:
+                kwargs["temperature"] = temperature
+            try:
+                resp = self.client.chat.completions.create(**kwargs)
+                text = (resp.choices[0].message.content or "").strip()
+                usage = resp.usage
+                return GenerationResult(
+                    text=text,
+                    prompt_tokens=int(usage.prompt_tokens) if usage else 0,
+                    completion_tokens=int(usage.completion_tokens) if usage else 0,
+                )
+            except BadRequestError as e:
+                if "max_tokens" in str(e) and attempt == 0:
+                    token_budget = max(token_budget * 2, 2048)
+                    continue
+                raise
 
 
 def create_backend(
